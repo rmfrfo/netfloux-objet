@@ -22,6 +22,8 @@ class UserController
       $this->signUp();
     } else if ($action === 'connectuser') {
       $this->signIn();
+    } else if ($action === 'logout') {
+      $this->logOut();
     } else {
       header('Location: index.php');
       exit();
@@ -110,5 +112,13 @@ class UserController
     }
 
     $this->showSignIn();
+  }
+
+  private function logOut(): void
+  {
+    $_SESSION = [];
+    session_destroy();
+    header('Location: index.php');
+    exit();
   }
 }
