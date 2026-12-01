@@ -5,7 +5,7 @@ require_once 'src/view/partial/_alert.php';
 ?>
 <div class="container">
   <h1>Inscription</h1>
-  <form method="POST" action="index.php/?page=user&action=adduser">
+  <form method="POST" action="index.php?page=user&action=adduser">
     <div class="form-group">
       <label for="username">Nom d'utilisateur</label>
       <input type="text" class="form-control" id="username" name="username" required>

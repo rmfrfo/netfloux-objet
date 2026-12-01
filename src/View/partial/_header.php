@@ -18,10 +18,10 @@
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown">
             <?php if (!isset($_SESSION['user'])) { ?>
-              <a class="dropdown-item" href="index.php/?page=user&action=signin">Connexion</a>
-              <a class="dropdown-item" href="index.php/?page=user&action=signup">Inscription</a>
+              <a class="dropdown-item" href="index.php?page=user&action=signin">Connexion</a>
+              <a class="dropdown-item" href="index.php?page=user&action=signup">Inscription</a>
             <?php } else { ?>
-              <a class="dropdown-item" href="index.php/?page=user&action=logout">Déconnexion</a>
+              <a class="dropdown-item" href="index.php?page=user&action=logout">Déconnexion</a>
             <?php } ?>
           </div>
         </li>
