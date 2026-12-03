@@ -7,7 +7,7 @@
       <ul class="navbar-nav mr-auto">
         <li class="nav-item active"><a class="nav-link" href="index.php">Accueil <span
               class="sr-only">(current)</span></a></li>
-        <li class="nav-item"><a class="nav-link" href="index.php?page=movie&action=add">Ajouter</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.php?page=movie&action=addMovie">Ajouter</a></li>
         <li class="nav-item"><a class="nav-link" href="index.php?page=movie&action=list">Liste</a></li>
         <?php if (!empty($_SESSION['user']['is_admin'])) { ?>
           <li class="nav-item"><a class="nav-link" href="category.php">Catégories</a></li>

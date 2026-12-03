@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-class UserController
+class UserController implements ControllerInterface
 {
 
   private string|null $errorMsg = null;

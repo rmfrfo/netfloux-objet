@@ -46,7 +46,7 @@ class UserModel extends Model
     }
   }
 
-  public function fetchUser(string $email, string $password): string|false
+  public function fetchUser(string $email): string|false
   {
     try {
       $request = $this->pdo->prepare('SELECT * FROM user WHERE email = ?');

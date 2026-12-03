@@ -8,8 +8,9 @@ class Database
   public static function getConnection(): PDO
   {
     if (self::$pdo === null) {
+      $config = self::loadConfig();
       try {
-        self::$pdo = new PDO('mysql:host=localhost;dbname=netfloux;charset=utf8', 'root', '', [
+        self::$pdo = new PDO("mysql:host={$config['host']};dbname={$config['dbname']};charset=utf8", $config['user'], $config['password'], [
           PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
           PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
         ]);
@@ -20,5 +21,14 @@ class Database
     }
 
     return self::$pdo;
+  }
+
+  private static function loadConfig(): array
+  {
+    $configFile = __DIR__ . '/../../Config/database.php';
+    if (!is_file($configFile)) {
+      die('Configuration manquante : Copiez config/database.example.php en config/database.php et modifiez les paramètres de connexion à la base de données.');
+    }
+    return require $configFile;
   }
 }
